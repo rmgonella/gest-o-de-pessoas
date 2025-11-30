@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS gestao_pessoas DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE gestao_pessoas;
+
+CREATE TABLE IF NOT EXISTS pessoas (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(255) NOT NULL,
+  cpf VARCHAR(20) NOT NULL UNIQUE,
+  idade INT UNSIGNED,
+  data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO pessoas (nome, cpf, idade) VALUES
+('Ana Silva', '123.456.789-00', 30),
+('Bruno Souza', '987.654.321-11', 28),
+('Carla Pereira', '111.222.333-44', 35);
